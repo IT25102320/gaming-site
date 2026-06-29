@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME HUB - Play</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: #000;
+            border-bottom: 2px solid var(--neon-purple);
+            z-index: 100;
+        }
+
+        .game-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .stat-value {
+            color: var(--neon-cyan);
+        }
+
+        .iframe-container {
+            flex-grow: 1;
+            position: relative;
+            background: #111;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Score Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-modal {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .score-modal h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .score-modal p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .score-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 2rem;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--neon-purple);
+            color: var(--neon-cyan);
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="game-header">
+        <a href="/games.html" class="glow-btn secondary" style="padding: 5px 15px;">&lt; BACK</a>
+        <h2 id="game-title" class="neon-text-purple">Loading...</h2>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">TIME</span>
+                <span class="stat-value" id="timer-display">00:00</span>
+            </div>
+            <div class="stat-item" style="cursor: pointer;" id="end-game-btn" title="End Game & Submit Score">
+                <span class="stat-label">ACTION</span>
+                <span class="stat-value" style="color: var(--neon-pink)">END GAME</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="iframe-container" id="iframe-container">
+        <!-- Iframe injected here -->
+    </div>
+
+    <div class="modal-overlay" id="score-modal-overlay">
+        <div class="score-modal">
+            <h3 class="neon-text-cyan">SESSION COMPLETE</h3>
+            <p>Enter your final score to save it to the database.</p>
+            <input type="number" id="manual-score-input" class="score-input" placeholder="0" min="0">
+            <div style="display: flex; gap: 10px;">
+                <button class="glow-btn" id="submit-score-btn" style="flex: 1;">SAVE SCORE</button>
+                <button class="glow-btn secondary" id="skip-score-btn" style="flex: 1;">SKIP</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="/js/game-player.js"></script>
+</body>
+</html>
