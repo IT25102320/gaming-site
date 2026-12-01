@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME HUB - Collection</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            font-family: var(--font-body);
+            transition: all 0.3s;
+        }
+        .search-bar:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .cat-btn:hover, .cat-btn.active {
+            border-color: var(--neon-purple);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .card-thumb {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+        .card-thumb::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+
+        .card-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            background: rgba(124, 58, 237, 0.2);
+            color: #d8b4fe;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+        }
+
+        .play-btn {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand neon-text-purple">GAME HUB</div>
+        <div class="header-content">
+            <input type="text" id="search-input" class="search-bar" placeholder="Search games...">
+        </div>
+        <div class="nav-user">
+            <a href="/dashboard.html" title="Dashboard">
+                <div class="avatar" id="user-avatar">?</div>
+            </a>
+            <span id="user-name">User</span>
+            <button id="logout-btn" class="glow-btn secondary" style="padding: 5px 10px; font-size: 0.8rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="categories" id="category-tabs">
+            <button class="cat-btn active" data-cat="ALL">ALL</button>
+            <button class="cat-btn" data-cat="ACTION">ACTION</button>
+            <button class="cat-btn" data-cat="PUZZLE">PUZZLE</button>
+            <button class="cat-btn" data-cat="ARCADE">ARCADE</button>
+            <button class="cat-btn" data-cat="STRATEGY">STRATEGY</button>
+            <button class="cat-btn" data-cat="SPORTS">SPORTS</button>
+            <button class="cat-btn" data-cat="CARD">CARD</button>
+        </div>
+
+        <div id="games-container" class="games-grid">
+            <div class="loading">LOADING INTERFACE...</div>
+        </div>
+    </div>
+
+    <script src="/js/games.js"></script>
+</body>
+</html>

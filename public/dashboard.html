@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME HUB - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .dash-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dash-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--neon-purple);
+        }
+
+        .card-header {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Profile Card (4 cols) */
+        .profile-card { grid-column: span 4; }
+        .profile-info { text-align: center; margin-top: 10px; }
+        .profile-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; font-family: var(--font-heading);
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        .profile-stats {
+            display: flex; justify-content: space-around;
+            margin-top: 20px; padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .p-stat { text-align: center; }
+        .p-stat-val { font-size: 1.5rem; color: var(--neon-cyan); font-family: var(--font-heading); }
+
+        /* Stats Row (4 cols each) */
+        .stat-card { grid-column: span 4; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .stat-card::before { background: var(--neon-cyan); }
+        .stat-huge { font-size: 3rem; font-family: var(--font-heading); color: #fff; text-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* Achievements (12 cols) */
+        .achievements-card { grid-column: span 12; }
+        .achievements-card::before { background: var(--neon-orange); }
+        .achievements-grid { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; }
+        .badge-item {
+            min-width: 120px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,170,0,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            opacity: 0.5;
+            filter: grayscale(100%);
+            transition: all 0.3s;
+        }
+        .badge-item.earned {
+            opacity: 1;
+            filter: grayscale(0%);
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.2);
+        }
+        .badge-icon { font-size: 2rem; margin-bottom: 10px; }
+
+        /* Tables & Lists (6 cols) */
+        .table-card { grid-column: span 6; }
+        .table-card::before { background: var(--neon-pink); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { color: var(--text-muted); font-size: 0.8rem; font-family: var(--font-heading); }
+
+        .activity-list { list-style: none; }
+        .activity-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .activity-meta { font-size: 0.8rem; color: var(--text-muted); }
+        .activity-score { color: var(--neon-pink); font-family: var(--font-heading); font-size: 1.1rem; }
+
+        @media (max-width: 900px) {
+            .profile-card, .stat-card, .table-card { grid-column: span 12; }
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/games.html" class="nav-brand neon-text-purple">GAME HUB</a>
+        <div class="nav-user">
+            <a href="/games.html" class="glow-btn" style="padding: 5px 15px; font-size: 0.8rem;">GAMES</a>
+            <button id="logout-btn" class="glow-btn secondary" style="padding: 5px 10px; font-size: 0.8rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="loading" style="text-align: center; padding: 50px; font-size: 1.5rem; color: var(--neon-cyan);">LOADING DASHBOARD DATA...</div>
+
+        <div class="dashboard-grid" id="dashboard-content" style="display: none;">
+
+            <!-- Profile -->
+            <div class="dash-card profile-card">
+                <div class="card-header">PLAYER PROFILE</div>
+                <div class="profile-info">
+                    <div class="profile-avatar" id="d-avatar">?</div>
+                    <h2 id="d-username" class="neon-text-purple" style="font-size: 1.8rem; margin-bottom: 5px;">Username</h2>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;" id="d-email">email@test.com</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;" id="d-member-since">Member since: </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="p-stat">
+                        <div class="p-stat-val" id="d-total-played">0</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted)">GAMES PLAYED</div>
+                    </div>
+                    <div class="p-stat">
+                        <div class="p-stat-val" id="d-total-time">0h 0m</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted)">TOTAL TIME</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="dash-card stat-card" style="border-top-color: var(--neon-cyan)">
+                <div class="card-header">SITE COMPLETION</div>
+                <div class="stat-huge" id="d-completion-ratio">0/0</div>
+                <div style="color: var(--text-muted); margin-top: 10px;">Games Explored</div>
+            </div>
+
+            <div class="dash-card stat-card" style="border-top-color: var(--neon-pink)">
+                <div class="card-header">MOST PLAYED GAME</div>
+                <div style="font-size: 1.5rem; font-family: var(--font-heading); color: #fff; text-align: center; margin-bottom: 10px;" id="d-favorite-game">None</div>
+                <div style="color: var(--neon-pink); font-size: 1.2rem; font-family: var(--font-heading);" id="d-favorite-count">0 Plays</div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="dash-card achievements-card">
+                <div class="card-header">ACHIEVEMENTS</div>
+                <div class="achievements-grid" id="d-achievements">
+                    <div class="badge-item" id="badge-First Game">
+                        <div class="badge-icon">🐣</div>
+                        <div style="font-family: var(--font-heading); font-size: 0.9rem; margin-bottom: 5px;">First Blood</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted)">Play your first game</div>
+                    </div>
+                    <div class="badge-item" id="badge-Explorer">
+                        <div class="badge-icon">🗺️</div>
+                        <div style="font-family: var(--font-heading); font-size: 0.9rem; margin-bottom: 5px;">Explorer</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted)">Play 5 different games</div>
+                    </div>
+                    <div class="badge-item" id="badge-Score Master">
+                        <div class="badge-icon">👑</div>
+                        <div style="font-family: var(--font-heading); font-size: 0.9rem; margin-bottom: 5px;">Score Master</div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted)">Score > 1000 in any game</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highest Scores -->
+            <div class="dash-card table-card">
+                <div class="card-header">MY PERSONAL BESTS</div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>GAME</th>
+                                <th>SCORE</th>
+                                <th>PLAYS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="d-best-scores">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dash-card table-card" style="border-top-color: var(--neon-cyan)">
+                <div class="card-header">RECENT ACTIVITY</div>
+                <ul class="activity-list" id="d-recent-activity">
+                    <!-- Populated via JS -->
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
